@@ -1,4 +1,5 @@
-/* Oddly Exact: colours from src/oddlyexact/brand.py. No web fonts, no scripts, no tracking. */
+/* Oddly Exact: colours from src/oddlyexact/brand.py. No web fonts, no tracking; the only
+   scripts are patterns.html's own (gm.js, patterns.js), which load nothing from elsewhere. */
 :root { --bg: #0D1226; --ink: #F4F1E8; --accent: #FFB020; --muted: #96A0BE; --line: #232B4A; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink);
@@ -30,3 +31,15 @@ footer a { color: var(--muted); margin-right: 16px; }
 .watch { display: inline-block; padding: 8px 16px; border: 1px solid var(--accent);
          border-radius: 6px; text-decoration: none; }
 @media (max-width: 640px) { .episode { flex-direction: column; } .episode img { width: 100%; } }
+.sim { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; margin: 24px 0; }
+#sheet { width: 384px; max-width: 100%; height: auto; border-radius: 8px; background: var(--bg); }
+.controls { flex: 1; min-width: 240px; }
+.controls label { display: block; margin-top: 10px; color: var(--muted); }
+.controls input[type=range] { width: 100%; accent-color: var(--accent); }
+output { color: var(--accent); font-variant-numeric: tabular-nums; }
+.buttons { display: flex; gap: 12px; margin: 16px 0 8px; }
+button { background: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px;
+         padding: 6px 14px; font: inherit; cursor: pointer; }
+.readout { margin: 4px 0; }
+.verdict { color: var(--muted); }
+.eq { font-size: 20px; text-align: center; margin: 12px 0; }

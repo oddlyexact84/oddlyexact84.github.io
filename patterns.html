@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Patterns · Oddly Exact</title>
+<meta name="description" content="Two chemicals, one that makes more of itself and one that stops it: grow spots and stripes in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo.png" alt="">Oddly Exact</a>
+  <nav>
+    <a href="index.html">Publisher</a>
+    <a href="episodes.html">Episodes</a>
+    <a href="patterns.html" aria-current="page">Patterns</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="about.html">About the author</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Grow a pattern</h1>
+  <p class="tagline">Two chemicals. One makes more of itself; the other stops it, and spreads faster.</p>
+  <p>This sheet starts almost even, with a ripple of 1% at random. The activator
+  <i>a</i> makes more of itself and of the inhibitor <i>h</i>; the inhibitor holds the
+  activator back. Because the inhibitor spreads further, each patch of activator clears
+  a ring around itself, and the sheet breaks into spots or stripes at a spacing the
+  equations predict. Move the sliders and watch the pattern change.</p>
+
+  <div class="sim">
+    <canvas id="sheet" width="96" height="96" aria-label="The activator across the sheet, light where there is most"></canvas>
+    <div class="controls">
+      <label for="kappa">saturation κ (kappa) <output id="kappa-value"></output></label>
+      <input id="kappa" type="range" min="0" max="0.25" step="0.005" value="0.05">
+      <label for="ratio">diffusion ratio Dh/Da <output id="ratio-value"></output></label>
+      <input id="ratio" type="range" min="2" max="60" step="0.5" value="30">
+      <div class="buttons">
+        <button id="restart" type="button">Start again</button>
+        <button id="pause" type="button">Pause</button>
+      </div>
+      <p class="readout">time <output id="time">0</output></p>
+      <p class="readout">a pattern needs Dh/Da above <output id="threshold"></output></p>
+      <p class="readout">predicted spacing <output id="spacing"></output></p>
+      <p class="verdict" id="verdict"></p>
+    </div>
+  </div>
+
+  <h2>The equations</h2>
+  <p class="eq"><i>∂a</i>/<i>∂t</i> = <i>D</i><sub>a</sub> ∇²<i>a</i>
+    + ρ <i>a</i>² / ((1 + κ <i>a</i>²) <i>h</i>) − μ <i>a</i></p>
+  <p class="eq"><i>∂h</i>/<i>∂t</i> = <i>D</i><sub>h</sub> ∇²<i>h</i>
+    + ρ <i>a</i>² − ν <i>h</i></p>
+  <p>The first term in each spreads the chemical to its neighbours. Then the activator
+  makes more of itself (<i>a</i>²), held back by the inhibitor (dividing by <i>h</i>)
+  and by saturation: with κ above zero, a crowded place makes less than it would. Both
+  chemicals decay. This is the model Alfred Gierer and Hans Meinhardt published in 1972,
+  in the form the channel's own simulations use.</p>
+
+  <table>
+    <thead><tr><th>parameter</th><th>meaning</th><th>value</th></tr></thead>
+    <tbody>
+      <tr><td>ρ (rho)</td><td>how fast the activator is made</td><td id="p-rho"></td></tr>
+      <tr><td>μ (mu)</td><td>how fast the activator decays</td><td id="p-mu"></td></tr>
+      <tr><td>ν (nu)</td><td>how fast the inhibitor decays</td><td id="p-nu"></td></tr>
+      <tr><td>κ (kappa)</td><td>saturation of the activator</td><td id="p-kappa"></td></tr>
+      <tr><td><i>D</i><sub>a</sub></td><td>how fast the activator spreads</td><td id="p-Da"></td></tr>
+      <tr><td><i>D</i><sub>h</sub></td><td>how fast the inhibitor spreads</td><td id="p-Dh"></td></tr>
+    </tbody>
+  </table>
+
+  <h2>How it is computed</h2>
+  <p>The sheet is 96 by 96 cells and wraps around at its edges. Each step adds what
+  spreads in from the four neighbours and what the reactions make, over a time step of
+  0.2 / <i>D</i><sub>h</sub>. The threshold and the spacing come from linear stability:
+  the even state is disturbed by a ripple, and the ripple grows only if the inhibitor
+  spreads fast enough. The predicted spacing is the wavelength of the ripple that grows
+  fastest, in cells.</p>
+  <p>The same solver is checked against the channel's own simulation code: on a small
+  sheet the two agree step for step. Everything runs in your browser. Nothing is
+  loaded from anywhere else, and nothing is stored or sent: no cookies, no trackers.</p>
+</main>
+
+<footer>
+  <a href="episodes.html">Episodes</a>
+  <a href="patterns.html">Patterns</a>
+  <a href="terms.html">Terms of Service</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <span>© 2026 Oddly Exact</span>
+</footer>
+<script src="gm.js"></script>
+<script src="patterns.js"></script>
+</body>
+</html>
