@@ -27,7 +27,8 @@
   publishing tool of the Oddly Exact video channel ("Oddly Exact", "we") and of
   its owner's Pashto channel, Science and AI in Pashto, and this website. The
   tool publishes the owner's own videos to his own accounts: YouTube, TikTok,
-  Instagram, and the Facebook Page "Science and AI in Pashto". On Meta's platforms
+  Instagram, and the Facebook Pages "Oddly Exact" and "Science and AI in
+  Pashto". On Meta's platforms
   the tool appears under the app name <strong>WS Video Publisher</strong>. It is
   not offered to the public, and the only accounts ever connected to it are the
   owner's own.</p>
@@ -74,27 +75,29 @@
         <td>So the same video is never posted twice, and so the owner can find
           each post</td>
         <td>As long as the channel keeps the episode</td></tr>
-    <tr><td>Sign-in tokens for YouTube and Instagram</td>
-        <td>Google and Meta, when the owner signs in</td>
-        <td>To post to the channel's YouTube and Instagram accounts</td>
+    <tr><td>Sign-in tokens for YouTube</td>
+        <td>Google, when the owner signs in</td>
+        <td>To post to the channel's YouTube account</td>
         <td>Until disconnected or expired</td></tr>
     <tr><td>Sign-in tokens for Facebook (a Page token and a user token, the
           Page's ID and name, the permissions granted and their end dates)</td>
         <td>Meta, when the owner signs in and authorises the tool</td>
-        <td>To post the channel's videos to its own Facebook Page</td>
+        <td>To post the channel's videos to its own Facebook Page, and its
+          clips to the Instagram account linked to that Page</td>
         <td>Until disconnected or expired. The user token ends after about 60
           days</td></tr>
     <tr><td>The channel's own video clips</td>
         <td>Made by the channel</td>
-        <td>To post them. For Instagram, each clip is placed in a private storage
-          bucket for Instagram to fetch, using a link that expires within one
-          hour, and is deleted as soon as Instagram has it</td>
-        <td>Minutes, in the storage bucket</td></tr>
+        <td>To post them. Each clip is sent directly to the platform it is
+          posted on</td>
+        <td>Not kept anywhere else</td></tr>
   </table>
   <p>The tool does not access anyone else's account, and does not read
   followers, messages, comments, likes, viewing history or analytics. On
   Facebook the tool reads only the Page's name and ID and the status of the
-  videos it has posted.</p>
+  videos it has posted. On Instagram the tool reads only the linked account's
+  name and ID, how many posts it has made in the last 24 hours, and the status
+  of the Reels it has posted.</p>
 
   <h2>How it is stored and protected</h2>
   <ul>
@@ -103,8 +106,6 @@
       uploaded elsewhere, printed or logged.</li>
     <li>Tokens are sent only to the platform that issued them (TikTok tokens
       only to TikTok, over HTTPS).</li>
-    <li>The temporary storage bucket used for Instagram is private. Clips are
-      reachable only through a short-lived, unguessable link.</li>
   </ul>
 
   <h2>Sharing</h2>
